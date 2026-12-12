@@ -1,0 +1,122 @@
+:root {
+  --fondo-1: #fff5f7;
+  --fondo-2: #fde2e4;
+  --texto: #5b3a45;
+  --acento: #d9536f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 30%, var(--fondo-1), var(--fondo-2));
+  color: var(--texto);
+  font-family: 'Lora', Georgia, serif;
+  overflow-x: hidden;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.titulo {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  margin: 0;
+  color: var(--acento);
+}
+
+.pista {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+#ramo {
+  /* Fits both narrow phones and short laptop screens (viewBox is 400 x 520). */
+  width: min(92vw, 460px, calc(78vh * 400 / 520));
+  height: auto;
+  overflow: visible;
+}
+
+.flor {
+  cursor: pointer;
+  outline: none;
+}
+
+.flor:focus-visible .cabeza {
+  filter: drop-shadow(0 0 6px var(--acento));
+}
+
+/* Flowers whose poem was already read get a soft glow. */
+.flor.leida .cabeza {
+  filter: drop-shadow(0 0 4px rgba(255, 215, 120, 0.9));
+}
+
+dialog {
+  border: none;
+  border-radius: 18px;
+  padding: 0; /* padding lives on .tarjeta so a click on the dialog itself means the backdrop */
+  max-width: min(90vw, 420px);
+  background: #fffaf5;
+  color: var(--texto);
+  box-shadow: 0 20px 60px rgba(91, 58, 69, 0.25);
+}
+
+.tarjeta {
+  position: relative;
+  padding: 2rem 2.2rem;
+}
+
+dialog::backdrop {
+  background: rgba(91, 58, 69, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  color: var(--acento);
+}
+
+#poema-texto {
+  white-space: pre-line; /* line breaks in the poem text are kept */
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.cerrar {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  color: var(--texto);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.cerrar:hover { opacity: 1; }
+
+.petalo-cayendo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 50% 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.85;
+}
